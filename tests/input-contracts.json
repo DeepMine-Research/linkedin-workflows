@@ -1,0 +1,63 @@
+{
+  "deepmine/linkedin-jobs-search": {
+    "required": [],
+    "properties": {
+      "keywords": {"type":"string"},
+      "location": {"type":"string"},
+      "postedWithin": {"type":"string","enum":["pastHour","past24Hours","pastWeek","pastMonth","anyTime"]},
+      "maxResults": {"type":"integer","minimum":1},
+      "includeDetails": {"type":"boolean"},
+      "includeCompanyDetails": {"type":"boolean"},
+      "searchUrls": {"type":"array"},
+      "under10Applicants": {"type":"boolean"},
+      "distance": {"type":"integer","minimum":1,"maximum":100},
+      "companies": {"type":"array"},
+      "geoId": {"type":"string"}
+    }
+  },
+  "deepmine/linkedin-hiring-leads": {
+    "required": [],
+    "properties": {
+      "keywords": {"type":"array"},
+      "location": {"type":"string"},
+      "postedWithin": {"type":"string","enum":["pastHour","past24Hours","pastWeek","pastMonth"]},
+      "minOpenRoles": {"type":"integer","minimum":1,"maximum":1000},
+      "maxCompanies": {"type":"integer","minimum":1,"maximum":100000},
+      "excludeStaffingAgencies": {"type":"boolean"}
+    }
+  },
+  "deepmine/linkedin-profile-scraper": {
+    "required": [],
+    "properties": {
+      "profileUrls": {"type":"array"}
+    }
+  },
+  "deepmine/linkedin-company-scraper": {
+    "required": [],
+    "properties": {
+      "companies": {"type":"array"},
+      "searchKeywords": {"type":"array"}
+    }
+  },
+  "deepmine/linkedin-profile-posts": {
+    "required": [],
+    "properties": {
+      "profileUrls": {"type":"array"},
+      "maxPosts": {"type":"integer","minimum":0,"maximum":100000},
+      "postedLimit": {"type":"string","enum":["any","1h","24h","week","month","3months","6months","year"]},
+      "includeReposts": {"type":"boolean"}
+    }
+  },
+  "deepmine/linkedin-company-posts": {
+    "required": [],
+    "properties": {
+      "companies": {"type":"array"},
+      "maxPostsPerCompany": {"type":"integer","minimum":1,"maximum":5000},
+      "postedLimit": {"type":"string","enum":["any","1h","24h","week","month","3months","6months","year"]},
+      "onlyNewPosts": {"type":"boolean"},
+      "includeReposts": {"type":"boolean"},
+      "includeComments": {"type":"boolean"},
+      "includeEngagement": {"type":"boolean"}
+    }
+  }
+}

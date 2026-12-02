@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "linkedin-workflows": {
+      "url": "https://mcp.apify.com/?tools=fetch-actor-details,call-actor,get-dataset-items,deepmine/linkedin-jobs-search,deepmine/linkedin-people-search,deepmine/linkedin-profile-scraper,deepmine/linkedin-company-scraper,deepmine/linkedin-hiring-leads,deepmine/linkedin-post-scraper,deepmine/linkedin-profile-posts,deepmine/linkedin-company-posts,deepmine/linkedin-profile-posts-monitor,deepmine/linkedin-ad-library"
+    }
+  }
+}

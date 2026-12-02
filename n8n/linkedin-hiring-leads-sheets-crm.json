@@ -1,0 +1,204 @@
+{
+  "name": "LinkedIn hiring leads to Sheets and CRM",
+  "nodes": [
+    {
+      "name": "Schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "triggerAtHour": 9
+            }
+          ]
+        }
+      },
+      "id": "516f12f1-91b2-4dcd-ae31-000000000001"
+    },
+    {
+      "name": "Read LinkedIn Jobs",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        240,
+        0
+      ],
+      "parameters": {
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/deepmine~linkedin-jobs-search/run-sync-get-dataset-items?timeout=120&maxTotalChargeUsd=0.10&limit=100&clean=true&fields=jobId,title,jobUrl,companyId,companyUrl",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"keywords\": \"data engineer\",\n  \"location\": \"United States\",\n  \"postedWithin\": \"pastWeek\",\n  \"maxResults\": 50,\n  \"includeDetails\": false,\n  \"includeCompanyDetails\": false\n}",
+        "options": {
+          "timeout": 150000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "516f12f1-91b2-4dcd-ae31-000000000002"
+    },
+    {
+      "name": "Read LinkedIn Hiring Leads",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        0
+      ],
+      "parameters": {
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/deepmine~linkedin-hiring-leads/run-sync-get-dataset-items?timeout=120&maxTotalChargeUsd=0.10&limit=100&clean=true&fields=company,companyId,linkedinUrl,openRoles,industry,newestPostedAt,sampleJobs",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"keywords\": [\n    \"data engineer\"\n  ],\n  \"location\": \"United States\",\n  \"postedWithin\": \"pastWeek\",\n  \"minOpenRoles\": 2,\n  \"maxCompanies\": 25,\n  \"excludeStaffingAgencies\": true\n}",
+        "options": {
+          "timeout": 150000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "516f12f1-91b2-4dcd-ae31-000000000003"
+    },
+    {
+      "name": "Qualify and deduplicate companies",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        720,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const jobs = $('Read LinkedIn Jobs').first().json.body;\nconst leads = $input.first().json.body;\nif (!Array.isArray(jobs) || !Array.isArray(leads)) throw new Error('Expected two Apify dataset arrays.');\n\nconst minOpenRoles = 2; // Keep this in sync with Read LinkedIn Hiring Leads.\nconst text = (value) => typeof value === 'string' ? value.trim() : '';\nconst companySlug = (value) => text(value).match(/^https:\\/\\/(?:[a-z]{2,3}\\.)?linkedin\\.com\\/company\\/([a-z0-9_.%-]+)(?:[/?#]|$)/i)?.[1]?.toLowerCase() || '';\nconst companyId = (value) => /^[0-9]+$/.test(text(value)) ? text(value) : '';\nconst jobLink = (value) => {\n  const id = text(value).match(/^https:\\/\\/(?:[a-z]{2,3}\\.)?linkedin\\.com\\/jobs\\/view\\/(?:[a-z0-9%-]+-)?([0-9]+)\\/?(?:[?#]|$)/i)?.[1];\n  return id ? 'https://www.linkedin.com/jobs/view/' + id : '';\n};\n\nconst idToSlug = new Map();\nfor (const row of [...leads, ...jobs]) {\n  const slug = companySlug(row?.linkedinUrl || row?.companyUrl);\n  const id = companyId(row?.companyId);\n  if (id && slug && !/^\\d+$/.test(slug) && !idToSlug.has(id)) idToSlug.set(id, slug);\n}\nconst canonical = (url, id) => {\n  const slug = companySlug(url);\n  return idToSlug.get(companyId(id) || companyId(slug)) || slug;\n};\n\nconst results = new Map();\nfor (const row of leads) {\n  const slug = canonical(row?.linkedinUrl, row?.companyId);\n  const name = text(row?.company);\n  if (!slug || !name || !Number.isInteger(row.openRoles) || row.openRoles < minOpenRoles) continue;\n  const key = 'linkedin:company:' + slug;\n  if (!results.has(key)) {\n    results.set(key, {\n      lead_key: key, company: name, company_url: 'https://www.linkedin.com/company/' + slug,\n      open_roles: row.openRoles, industry: text(row.industry), newest_posted_at: text(row.newestPostedAt),\n      jobs: new Map(),\n    });\n  }\n  const lead = results.get(key);\n  lead.open_roles = Math.max(lead.open_roles, row.openRoles);\n  for (const job of (Array.isArray(row.sampleJobs) ? row.sampleJobs : [])) {\n    const url = jobLink(job?.url);\n    if (url) lead.jobs.set(url, text(job.title));\n  }\n}\nfor (const row of jobs) {\n  if (!row) continue;\n  const slug = canonical(row.companyUrl, row.companyId);\n  const lead = results.get('linkedin:company:' + slug);\n  const url = jobLink(row.jobUrl);\n  if (lead && url) lead.jobs.set(url, text(row.title) || lead.jobs.get(url) || '');\n}\nreturn [...results.values()].sort((a, b) => b.open_roles - a.open_roles).map(({jobs: entries, ...lead}) => {\n  const sample = [...entries.entries()].slice(0, 5);\n  return { json: { ...lead, job_titles: sample.map(([, title]) => title).filter(Boolean).join(' • '),\n    job_urls: sample.map(([url]) => url).join('\\n') } };\n});"
+      },
+      "id": "516f12f1-91b2-4dcd-ae31-000000000004"
+    },
+    {
+      "name": "Upsert Companies in Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1000,
+        -100
+      ],
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "REPLACE_WITH_SPREADSHEET_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Hiring Leads",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "matchingColumns": [
+            "lead_key"
+          ]
+        },
+        "options": {
+          "cellFormat": "RAW",
+          "handlingExtraData": "error"
+        }
+      },
+      "id": "516f12f1-91b2-4dcd-ae31-000000000005"
+    },
+    {
+      "name": "Send to HubSpot or Clay webhook",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1000,
+        120
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://example.com/replace-with-your-webhook",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json }}",
+        "options": {
+          "timeout": 20000
+        }
+      },
+      "disabled": true,
+      "id": "516f12f1-91b2-4dcd-ae31-000000000006"
+    }
+  ],
+  "connections": {
+    "Schedule": {
+      "main": [
+        [
+          {
+            "node": "Read LinkedIn Jobs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read LinkedIn Jobs": {
+      "main": [
+        [
+          {
+            "node": "Read LinkedIn Hiring Leads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read LinkedIn Hiring Leads": {
+      "main": [
+        [
+          {
+            "node": "Qualify and deduplicate companies",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Qualify and deduplicate companies": {
+      "main": [
+        [
+          {
+            "node": "Upsert Companies in Google Sheets",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Send to HubSpot or Clay webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "UTC"
+  },
+  "active": false
+}

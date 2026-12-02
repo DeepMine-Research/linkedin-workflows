@@ -1,0 +1,77 @@
+# LinkedIn Workflows
+
+Search public LinkedIn jobs, build a list of companies that are hiring, and track new posts from people and companies. This kit includes [input converters](migrations/), two [n8n templates](#import-an-n8n-workflow), Python and Node.js quickstarts, and an [Apify MCP configuration](mcp/server.json).
+
+## Choose a LinkedIn Actor
+
+The input keys below are starting points. Open the linked Store input schema for the full set of fields and limits.
+
+| Actor | When to use it | Start with |
+| --- | --- | --- |
+| [Jobs Search](https://apify.com/deepmine/linkedin-jobs-search/input-schema) | Search by title or skill and location, or reuse job search URLs | `keywords`, `location`, `postedWithin`, `maxResults`, or `searchUrls` |
+| [New LinkedIn Jobs](https://apify.com/deepmine/new-linkedin-jobs/input-schema) | Find recently posted jobs in a location | `location`, `keywords`, `postedWithin` |
+| [Company Jobs Scraper](https://apify.com/deepmine/linkedin-company-jobs-scraper/input-schema) | Follow open roles at named companies | `companies`, `locations`, `maxResults` |
+| [Job Details Scraper](https://apify.com/deepmine/linkedin-job-details-scraper/input-schema) | Read individual job listings by URL or ID | `jobUrls`, `maxJobs` |
+| [Hiring Leads](https://apify.com/deepmine/linkedin-hiring-leads/input-schema) | Find companies with multiple open roles in a region | `keywords`, `location`, `minOpenRoles`, `maxCompanies` |
+| [People Search](https://apify.com/deepmine/linkedin-people-search/input-schema) | Discover public profiles by role, location or employer | `title`, `location`, `company`, `maxResults` |
+| [Profile Scraper](https://apify.com/deepmine/linkedin-profile-scraper/input-schema) | Read known public profiles | `profileUrls`, `maxProfiles` |
+| [Profile Finder](https://apify.com/deepmine/linkedin-profile-finder/input-schema) | Match names and optional employer hints to profiles | `people` or `csv` |
+| [Profile Search by Name](https://apify.com/deepmine/linkedin-profile-search-by-name/input-schema) | Look up profiles from names and identifying hints | `people`, `location`, `includeProfile` |
+| [Company Scraper](https://apify.com/deepmine/linkedin-company-scraper/input-schema) | Read company details from a URL, name or domain | `companies`, `maxCompanies` |
+| [Company Search](https://apify.com/deepmine/linkedin-company-search/input-schema) | Discover companies by keyword and location | `searchKeywords`, `searchLocation`, `maxResultsPerSearch` |
+| [Company Pages](https://apify.com/deepmine/linkedin-company-pages/input-schema) | Collect LinkedIn company pages | `companies`, `maxCompanies` |
+| [Company Employees](https://apify.com/deepmine/linkedin-company-employees/input-schema) | Find people listed at a company | `companies`, `title`, `maxResults` |
+| [Company Data Enrichment](https://apify.com/deepmine/company-data-enrichment/input-schema) | Add optional company facts to a list of businesses | `companies`, `includeFunding`, `includeRecentJobs` |
+| [Post Scraper](https://apify.com/deepmine/linkedin-post-scraper/input-schema) | Read specific public posts | `postUrls`, `includeComments` |
+| [Profile Posts](https://apify.com/deepmine/linkedin-profile-posts/input-schema) | Read a person's public posts | `profileUrls`, `maxPosts`, `postedLimit` |
+| [Profile Posts Monitor](https://apify.com/deepmine/linkedin-profile-posts-monitor/input-schema) | Track new posts across successive runs | `profileUrls`, `monitorId`, `firstCheck` |
+| [Company Posts](https://apify.com/deepmine/linkedin-company-posts/input-schema) | Read posts from known company pages | `companies`, `maxPostsPerCompany`, `postedLimit` |
+| [Ad Library](https://apify.com/deepmine/linkedin-ad-library/input-schema) | Search public ads by advertiser, keyword or payer | `searchTerms`, `searchType`, `countries`, `maxAdsPerSearch` |
+
+## Run a jobs search in Python or Node.js
+
+Set `APIFY_TOKEN` to an [Apify API token](https://console.apify.com/settings/integrations) in your shell or secret manager. From the repository root, run either example:
+
+```bash
+python3 examples/linkedin_jobs.py
+node examples/linkedin-jobs.mjs
+```
+
+The examples require Python 3.10+ or Node.js 22+ and no additional packages. Both use [the same input](examples/linkedin-jobs.json) and print one row per line as JSON. The sample starts a billable Actor run for up to ten job cards, with a $0.10 charge cap. To fetch job page details, set `includeDetails` to `true` and check the [Store pricing](https://apify.com/deepmine/linkedin-jobs-search/pricing). Check the run in Apify Console before retrying a timed-out request.
+
+## Import an n8n workflow
+
+1. In n8n, create a workflow and choose **Import from File**. Select a template below.
+2. Create a **Bearer Auth** credential for Apify and select it on both **Read** nodes. Edit each node's JSON body to set your search or targets. Each Actor request caps charges at $0.10 and returns at most 100 rows.
+3. Configure the destinations below. A manual execution starts two billable Actor runs and can write to connected destinations. Start with test destinations and keep executions from overlapping.
+4. Publish when ready. Both schedules use UTC.
+
+### Hiring leads to Google Sheets and HubSpot or Clay
+
+Import [Hiring leads to Sheets and CRM](n8n/linkedin-hiring-leads-sheets-crm.json) for a daily 09:00 UTC pull. The workflow uses Hiring Leads to qualify companies, then adds up to five distinct job links from both datasets. It matches by LinkedIn company slug or ID and skips unverified company matches. Keep the keyword, location and date window aligned across both inputs. If you change `minOpenRoles`, update the threshold in **Qualify and deduplicate companies** too.
+
+Connect Google Sheets in **Upsert Companies in Google Sheets**, select your spreadsheet, and create a tab named `Hiring Leads`. Paste these tab-separated headers in cell A1:
+
+```text
+lead_key	company	company_url	open_roles	industry	newest_posted_at	job_titles	job_urls
+```
+
+The sheet upserts by `lead_key`. To send the same row to HubSpot or Clay, enable **Send to HubSpot or Clay webhook**, replace its URL with your HTTPS receiver, and select the authentication it requires. Use a HubSpot incoming workflow webhook if your plan provides one, a Clay webhook source, or your own receiver. Configure the receiver to upsert by `lead_key`; a qualified company can appear in more than one scheduled run.
+
+### Thought leader alerts with a Notion archive
+
+Import [Thought leader monitor to Slack and Notion](n8n/linkedin-thought-leader-monitor-slack.json). It reads a recent slice of each selected profile and company feed every six hours. On the first run, it includes recent posts in that slice. Later scheduled runs send one digest for up to 20 unseen posts, keyed by LinkedIn post ID or URL.
+
+- Select a Slack OAuth2 credential and channel in **Post Slack digest**. Give the app access to the channel.
+- Share a Notion data source with an integration that can read and insert pages. Set a Bearer Auth credential for that integration on both Notion nodes. Replace the data source ID in the query URL and the archive request body.
+- Create Notion properties `Name` (title), `Post Key` (text), `Post URL` (URL), `Excerpt` (text), and `Posted` (date). The workflow checks `Post Key` before inserting a page.
+
+The template reads both feeds again so a destination error can be retried within the lookback. n8n saves the 30-day deduplication history after a successful scheduled run. Manual tests do not save history. If Slack succeeds and Notion fails, a retry can repeat the Slack digest; existing Notion pages are skipped. High-volume feeds may need larger limits or shorter polling intervals to cover every post.
+
+## Connect an AI agent with MCP
+
+Merge the entry in [mcp/server.json](mcp/server.json) into a client that supports remote MCP over HTTP, such as Cursor's `.cursor/mcp.json`. For a client that takes a URL directly, copy the `url` value and sign in to Apify when prompted. The configuration selects the main LinkedIn Actors and the tools for fetching Actor details, starting runs and reading dataset items. For Claude Code, this repo also includes the [LinkedIn skill](.claude/skills/preternix-linkedin/SKILL.md).
+
+Example prompt: “Check LinkedIn Jobs Search's input schema. Draft an input for up to ten data engineer jobs in the United States posted in the past week. Show me the budget before starting a run. Keep the LinkedIn URL on every result.”
+
+This kit is [MIT licensed](LICENSE). Use public records and follow the terms for the services you connect.
