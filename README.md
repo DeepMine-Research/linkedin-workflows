@@ -8,23 +8,19 @@ The input keys below are starting points. Open the linked Store input schema for
 
 | Actor | When to use it | Start with |
 | --- | --- | --- |
-| [Jobs Search](https://apify.com/deepmine/linkedin-jobs-search/input-schema) | Search by title or skill and location, or reuse job search URLs | `keywords`, `location`, `postedWithin`, `maxResults`, or `searchUrls` |
-| [New LinkedIn Jobs](https://apify.com/deepmine/new-linkedin-jobs/input-schema) | Find recently posted jobs in a location | `location`, `keywords`, `postedWithin` |
-| [Company Jobs Scraper](https://apify.com/deepmine/linkedin-company-jobs-scraper/input-schema) | Follow open roles at named companies | `companies`, `locations`, `maxResults` |
+| [Jobs Search](https://apify.com/deepmine/linkedin-jobs-search/input-schema) | Search by title, skill, location or company, keep only jobs new since the last run, or reuse job search URLs | `keywords`, `location`, `postedWithin`, `companies`, `monitorName`, `maxResults`, or `searchUrls` |
 | [Job Details Scraper](https://apify.com/deepmine/linkedin-job-details-scraper/input-schema) | Read individual job listings by URL or ID | `jobUrls`, `maxJobs` |
 | [Hiring Leads](https://apify.com/deepmine/linkedin-hiring-leads/input-schema) | Find companies with multiple open roles in a region | `keywords`, `location`, `minOpenRoles`, `maxCompanies` |
 | [People Search](https://apify.com/deepmine/linkedin-people-search/input-schema) | Discover public profiles by role, location or employer | `title`, `location`, `company`, `maxResults` |
 | [Profile Scraper](https://apify.com/deepmine/linkedin-profile-scraper/input-schema) | Read known public profiles | `profileUrls`, `maxProfiles` |
-| [Profile Finder](https://apify.com/deepmine/linkedin-profile-finder/input-schema) | Match names and optional employer hints to profiles | `people` or `csv` |
-| [Profile Search by Name](https://apify.com/deepmine/linkedin-profile-search-by-name/input-schema) | Look up profiles from names and identifying hints | `people`, `location`, `includeProfile` |
+| [Profile Finder](https://apify.com/deepmine/linkedin-profile-finder/input-schema) | Match names and optional employer, title, school or location hints to profiles | `people` or `csv`, plus `location` and `includeProfile` |
 | [Company Scraper](https://apify.com/deepmine/linkedin-company-scraper/input-schema) | Read company details from a URL, name or domain | `companies`, `maxCompanies` |
 | [Company Search](https://apify.com/deepmine/linkedin-company-search/input-schema) | Discover companies by keyword and location | `searchKeywords`, `searchLocation`, `maxResultsPerSearch` |
 | [Company Pages](https://apify.com/deepmine/linkedin-company-pages/input-schema) | Collect LinkedIn company pages | `companies`, `maxCompanies` |
 | [Company Employees](https://apify.com/deepmine/linkedin-company-employees/input-schema) | Find people listed at a company | `companies`, `title`, `maxResults` |
 | [Company Data Enrichment](https://apify.com/deepmine/company-data-enrichment/input-schema) | Add optional company facts to a list of businesses | `companies`, `includeFunding`, `includeRecentJobs` |
 | [Post Scraper](https://apify.com/deepmine/linkedin-post-scraper/input-schema) | Read specific public posts | `postUrls`, `includeComments` |
-| [Profile Posts](https://apify.com/deepmine/linkedin-profile-posts/input-schema) | Read a person's public posts | `profileUrls`, `maxPosts`, `postedLimit` |
-| [Profile Posts Monitor](https://apify.com/deepmine/linkedin-profile-posts-monitor/input-schema) | Track new posts across successive runs | `profileUrls`, `monitorId`, `firstCheck` |
+| [Profile Posts](https://apify.com/deepmine/linkedin-profile-posts/input-schema) | Read a person's public posts, or schedule it with `postedLimit: "24h"` as a daily watch | `profileUrls`, `maxPosts`, `postedLimit` |
 | [Company Posts](https://apify.com/deepmine/linkedin-company-posts/input-schema) | Read posts from known company pages | `companies`, `maxPostsPerCompany`, `postedLimit` |
 | [Ad Library](https://apify.com/deepmine/linkedin-ad-library/input-schema) | Search public ads by advertiser, keyword or payer | `searchTerms`, `searchType`, `countries`, `maxAdsPerSearch` |
 
