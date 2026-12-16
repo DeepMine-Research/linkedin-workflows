@@ -80,12 +80,12 @@ The converter accepts profile URLs only. Use [Company Posts](https://apify.com/d
 
 ## Compare published prices
 
-USD per 1,000 delivered base results, as of December 2, 2026. Check current prices before switching.
+USD per 1,000 delivered base results. DeepMine prices checked December 15, 2026; HarvestAPI prices as of December 2, 2026. Check current prices before switching.
 
 | Base result | HarvestAPI Bronze | DeepMine Bronze | HarvestAPI Diamond | DeepMine Diamond |
 | --- | ---: | ---: | ---: | ---: |
 | [Profile details](https://apify.com/harvestapi/linkedin-profile-scraper/pricing), without email | $4.00 | $1.29 | $2.20 | $0.99 |
 | [Company details](https://apify.com/harvestapi/linkedin-company/pricing) | $4.00 | $1.39 | $1.20 | $0.99 |
-| [Profile posts](https://apify.com/harvestapi/linkedin-profile-posts/pricing) | $2.00 | $0.99 | $0.80 | $0.79 |
+| [Profile posts](https://apify.com/harvestapi/linkedin-profile-posts/pricing) | $2.00 | $0.59 | $0.80 | $0.49 |
 
 HarvestAPI publishes a separate $10 per 1,000 profile details with email rate. Neither profile detail listing shows a start charge. HarvestAPI lists start events for company details and profile posts, and separate reaction, comment and empty-result charges for profile posts. DeepMine company details can charge one company event for a completed run with no results, and website contacts are an optional event. See the DeepMine Store pricing for [profiles](https://apify.com/deepmine/linkedin-profile-scraper/pricing), [companies](https://apify.com/deepmine/linkedin-company-scraper/pricing), and [posts](https://apify.com/deepmine/linkedin-profile-posts/pricing).
