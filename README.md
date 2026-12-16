@@ -2,6 +2,73 @@
 
 Search public LinkedIn jobs, build a list of companies that are hiring, and track new posts from people and companies. This kit includes [input converters](migrations/), two [n8n templates](#import-an-n8n-workflow), Python and Node.js quickstarts, and an [Apify MCP configuration](mcp/server.json).
 
+## Copy-paste quickstart
+
+<!-- price-sync: actor=deepmine/linkedin-jobs-search -->
+**Price, checked December 15, 2026:** [LinkedIn Jobs Scraper](https://apify.com/deepmine/linkedin-jobs-search) costs $0.06 on Free and $0.049 on Business per 1,000 jobs, with no start fee.
+
+Each snippet runs it by its permanent Actor ID, `0IXbIKrdAJaQ1rQVM`, which stays the same even if the Actor is renamed. `maxTotalChargeUsd` stops the run at $0.05, well above what this small test costs.
+
+Copy your `APIFY_TOKEN` from the [Apify integrations settings](https://console.apify.com/settings/integrations) first.
+
+**Python** (`pip install "apify-client>=3"`)
+
+```python
+import os
+from decimal import Decimal
+
+from apify_client import ApifyClient
+
+client = ApifyClient(os.environ["APIFY_TOKEN"])
+run = client.actor("0IXbIKrdAJaQ1rQVM").call(  # LinkedIn Jobs Scraper
+    run_input={
+        "keywords": "data analyst",
+        "location": "United States",
+        "postedWithin": "past24Hours",
+        "maxResults": 10,
+    },
+    max_total_charge_usd=Decimal("0.05"),
+)
+for item in client.dataset(run.default_dataset_id).iterate_items():
+    print(item)
+```
+
+**Node.js or TypeScript** (`npm install apify-client`, save as `quickstart.mjs` or `quickstart.ts`)
+
+```typescript
+import { ApifyClient } from 'apify-client';
+
+const client = new ApifyClient({ token: process.env.APIFY_TOKEN });
+const run = await client.actor('0IXbIKrdAJaQ1rQVM').call( // LinkedIn Jobs Scraper
+  {
+    keywords: 'data analyst',
+    location: 'United States',
+    postedWithin: 'past24Hours',
+    maxResults: 10,
+  },
+  { maxTotalChargeUsd: 0.05 },
+);
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(items);
+```
+
+**cURL** (waits for the run, then prints the dataset as JSON)
+
+```bash
+curl -sS -X POST "https://api.apify.com/v2/acts/0IXbIKrdAJaQ1rQVM/run-sync-get-dataset-items?maxTotalChargeUsd=0.05" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"keywords":"data analyst","location":"United States","postedWithin":"past24Hours","maxResults":10}'
+```
+
+Ready inputs in [examples/presets](examples/presets), each checked against the Actor's input schema on December 15, 2026:
+
+- [`quickstart.json`](examples/presets/quickstart.json): the input above, 10 US data analyst jobs from the last 24 hours.
+- [`remote-engineering-jobs.json`](examples/presets/remote-engineering-jobs.json): 50 remote backend jobs from the last week.
+- [`hiring-companies-london.json`](examples/presets/hiring-companies-london.json): 25 London sales jobs with company details.
+
+The same ID is on the Actor's **API** tab in Apify Console. The name `deepmine/linkedin-jobs-search` works too (`deepmine~linkedin-jobs-search` in REST URLs).
+
 ## Choose a LinkedIn Actor
 
 The input keys below are starting points. Open the linked Store input schema for the full set of fields and limits.
