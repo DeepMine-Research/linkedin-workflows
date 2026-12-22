@@ -5,7 +5,7 @@ Search public LinkedIn jobs, build a list of companies that are hiring, and trac
 ## Copy-paste quickstart
 
 <!-- price-sync: actor=deepmine/linkedin-jobs-search -->
-**Price, checked December 15, 2026:** [LinkedIn Jobs Scraper](https://apify.com/deepmine/linkedin-jobs-search) costs $0.06 on Free and $0.049 on Business per 1,000 jobs, with no start fee.
+**Price, checked December 21, 2026:** [LinkedIn Jobs Scraper](https://apify.com/deepmine/linkedin-jobs-search) costs $0.055 on Free and $0.049 on Business per 1,000 jobs, with no start fee.
 
 Each snippet runs it by its permanent Actor ID, `0IXbIKrdAJaQ1rQVM`, which stays the same even if the Actor is renamed. `maxTotalChargeUsd` stops the run at $0.05, well above what this small test costs.
 
