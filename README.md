@@ -1,11 +1,48 @@
 # LinkedIn Workflows
 
+## Switch from Curious Coder or HarvestAPI in 10 seconds
+
+**From $0.049/1K LinkedIn jobs, all-in, $0 start, no login. 18x cheaper than the most used LinkedIn jobs scraper on Apify.** Across the five jobs below the gap is 3x to 26x. For the first row, change one Actor ID and keep your input:
+
+```diff
+- run = client.actor("curious_coder/linkedin-jobs-scraper").call(run_input=run_input)
++ run = client.actor("deepmine/linkedin-jobs-search").call(run_input=run_input)
+```
+
+| Job | You use today | Preternix Actor | Starter | Business | Cheaper |
+| --- | --- | --- | ---: | ---: | ---: |
+| Jobs | `curious_coder/linkedin-jobs-scraper` | [`deepmine/linkedin-jobs-search`](https://apify.com/deepmine/linkedin-jobs-search) | $1.00 to **$0.055** | $1.00 to **$0.049** | **18x** |
+| Profiles | `harvestapi/linkedin-profile-scraper` | [`deepmine/linkedin-profile-scraper`](https://apify.com/deepmine/linkedin-profile-scraper) | $4.00 to **$0.29** | $3.20 to **$0.29** | **11x** |
+| Companies | `harvestapi/linkedin-company` | [`deepmine/linkedin-company-scraper`](https://apify.com/deepmine/linkedin-company-scraper) | $4.00 to **$0.25** | $2.50 to **$0.20** | **12x** |
+| People search, full profiles | `harvestapi/linkedin-profile-search` | [`deepmine/linkedin-people-search`](https://apify.com/deepmine/linkedin-people-search) | $4.00 to **$0.15** | $3.20 to **$0.12** | **26x** |
+| Posts of a profile | `harvestapi/linkedin-profile-posts` | [`deepmine/linkedin-profile-posts`](https://apify.com/deepmine/linkedin-profile-posts) | $2.00 to **$0.59** | $1.50 to **$0.49** | **3x** |
+
+USD per 1,000 results, Apify Store list prices checked December 22, 2026. "Cheaper" is the smallest gap over the Free, Starter, Scale and Business plans, rounded down. Start fees and add-ons of the other Actors are left out. HarvestAPI's people search also charges for each search page.
+
+**Input mapping, first row:** `urls`, `keywords`, `location`, `geoId`, `distance`, `datePosted`, `companyIds`, `scrapeCompany` and `limitPerSource` are read as they are. Job details and company details are in the price. `autoConvertToAiSearch` has no match here and is skipped.
+
+What you pay on each plan, with a $0 start fee:
+
+| Preternix price per 1,000 | Free | Starter | Scale | Business |
+| --- | ---: | ---: | ---: | ---: |
+| `deepmine/linkedin-jobs-search` (LinkedIn jobs) | $0.055 | $0.055 | $0.052 | $0.049 |
+| `deepmine/linkedin-profile-scraper` (profiles) | $0.29 | $0.29 | $0.29 | $0.29 |
+| `deepmine/linkedin-company-scraper` (companies) | $0.25 | $0.25 | $0.22 | $0.20 |
+| `deepmine/linkedin-people-search` (people) | $0.15 | $0.15 | $0.12 | $0.12 |
+| `deepmine/linkedin-profile-posts` (posts) | $0.59 | $0.59 | $0.55 | $0.49 |
+
+You need an Apify account and token to run the Actors. The other rows can use different field names, so check the [input guides](migrations/README.md) before you switch them.
+
+**Ready to import:** [n8n](https://github.com/Preternix/apify-n8n-templates/blob/main/drop-in/n8n/linkedin-jobs.json), [Make](https://github.com/Preternix/apify-n8n-templates/blob/main/drop-in/make/linkedin-jobs.json) and [MCP](https://github.com/Preternix/apify-n8n-templates/blob/main/drop-in/mcp/linkedin-jobs.json) files for this job, the [switch guide](https://preternix.com/switch/linkedin/) on [preternix.com](https://preternix.com), or [all templates](https://preternix.com/templates/).
+
 Search public LinkedIn jobs, build a list of companies that are hiring, and track new posts from people and companies. This kit includes [input converters](migrations/), two [n8n templates](#import-an-n8n-workflow), Python and Node.js quickstarts, and an [Apify MCP configuration](mcp/server.json).
+
+> **Running 100k+ rows a month?** Email [enterprise@preternix.com](mailto:enterprise@preternix.com) for a free 1,000-row side-by-side test and a Business plan cost projection.
 
 ## Copy-paste quickstart
 
 <!-- price-sync: actor=deepmine/linkedin-jobs-search -->
-**Price, checked December 21, 2026:** [LinkedIn Jobs Scraper](https://apify.com/deepmine/linkedin-jobs-search) costs $0.055 on Free and $0.049 on Business per 1,000 jobs, with no start fee.
+**Price, checked December 22, 2026:** [LinkedIn Jobs Scraper](https://apify.com/deepmine/linkedin-jobs-search) costs $0.055 on Free and $0.049 on Business per 1,000 jobs, with no start fee.
 
 Each snippet runs it by its permanent Actor ID, `0IXbIKrdAJaQ1rQVM`, which stays the same even if the Actor is renamed. `maxTotalChargeUsd` stops the run at $0.05, well above what this small test costs.
 
