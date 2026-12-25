@@ -67,4 +67,4 @@ When URLs are supplied, the converter follows the source's precedence and uses t
 
 ## Price comparison
 
-At Bronze as of December 21, 2026, [Curious Coder](https://apify.com/curious_coder/linkedin-jobs-scraper/pricing) listed $1.00 per 1,000 job rows, plus a $0.00005 start event per GB with a one-event minimum. [DeepMine Jobs Search](https://apify.com/deepmine/linkedin-jobs-search/pricing) listed $0.055 per 1,000 job rows with no start event. Job details and company details are included in that price. Field coverage can differ, so compare both at the same settings and inspect returned columns before changing your workflow.
+At Bronze as of December 24, 2026, [Curious Coder](https://apify.com/curious_coder/linkedin-jobs-scraper/pricing) listed $1.00 per 1,000 job rows, plus a $0.00005 start event per GB with a one-event minimum. [DeepMine Jobs Search](https://apify.com/deepmine/linkedin-jobs-search/pricing) listed $0.055 per 1,000 job rows with no start event. Job details and company details are included in that price. Field coverage can differ, so compare both at the same settings and inspect returned columns before changing your workflow.

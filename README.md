@@ -17,7 +17,7 @@
 | People search, full profiles | `harvestapi/linkedin-profile-search` | [`deepmine/linkedin-people-search`](https://apify.com/deepmine/linkedin-people-search) | $4.00 to **$0.15** | $3.20 to **$0.12** | **26x** |
 | Posts of a profile | `harvestapi/linkedin-profile-posts` | [`deepmine/linkedin-profile-posts`](https://apify.com/deepmine/linkedin-profile-posts) | $2.00 to **$0.59** | $1.50 to **$0.49** | **3x** |
 
-USD per 1,000 results, Apify Store list prices checked December 22, 2026. "Cheaper" is the smallest gap over the Free, Starter, Scale and Business plans, rounded down. Start fees and add-ons of the other Actors are left out. HarvestAPI's people search also charges for each search page.
+USD per 1,000 results, Apify Store list prices checked December 24, 2026. "Cheaper" is the smallest gap over the Free, Starter, Scale and Business plans, rounded down. Start fees and add-ons of the other Actors are left out. HarvestAPI's people search also charges for each search page.
 
 **Input mapping, first row:** `urls`, `keywords`, `location`, `geoId`, `distance`, `datePosted`, `companyIds`, `scrapeCompany` and `limitPerSource` are read as they are. Job details and company details are in the price. `autoConvertToAiSearch` has no match here and is skipped.
 
@@ -39,10 +39,33 @@ Search public LinkedIn jobs, build a list of companies that are hiring, and trac
 
 > **Running 100k+ rows a month?** Email [enterprise@preternix.com](mailto:enterprise@preternix.com) for a free 1,000-row side-by-side test and a Business plan cost projection.
 
+### Switch from Valig, Lergassy, ScrapeVerse or Automation Lab in 10 seconds
+
+Change the Actor ID the same way. The last column says what happens to a saved input.
+
+<!-- price-sync: ignore -->
+| Job | You use today | Change to | Starter | Business | Cheaper | Your input |
+| --- | --- | --- | ---: | ---: | ---: | --- |
+| Company search, full details | `harvestapi/linkedin-company-search` | [`deepmine/linkedin-company-search`](https://apify.com/deepmine/linkedin-company-search) | $4.00 to **$0.69** | $2.50 to **$0.49** | **5x** | `searchQuery` and `industryIds` are read as they are. Always send a `searchQuery`, and use a city in `locations`, not a country |
+| Company employees, basic profile | `harvestapi/linkedin-company-employees` | [`deepmine/linkedin-company-employees`](https://apify.com/deepmine/linkedin-company-employees) | $3.00 to **$0.95** | $1.50 to **$0.65** | **2.3x** | `companies`, `jobTitles` and `locations` are read as they are |
+| Company posts | `harvestapi/linkedin-company-posts` | [`deepmine/linkedin-company-posts`](https://apify.com/deepmine/linkedin-company-posts) | $2.00 to **$0.35** | $1.50 to **$0.25** | **5x** | `targetUrls`, `maxPosts` and `postedLimit` are read as they are |
+| Post search | `harvestapi/linkedin-post-search` | [`deepmine/linkedin-post-search`](https://apify.com/deepmine/linkedin-post-search) | $2.00 to **$0.25** | $1.50 to **$0.23** | **6x** | `searchQueries`, `postedLimit` and `sortBy` are read as they are |
+| LinkedIn jobs by keyword | `valig/linkedin-jobs-scraper` | [`deepmine/linkedin-jobs-search`](https://apify.com/deepmine/linkedin-jobs-search) | $0.36 to **$0.055** | $0.28 to **$0.049** | **5x** | `keywords`, `location`, `datePosted`, `companyName`, `limit` and 7 more are read as they are |
+| LinkedIn jobs at companies you name | `valig/linkedin-jobs-scraper` | [`deepmine/linkedin-company-jobs-scraper`](https://apify.com/deepmine/linkedin-company-jobs-scraper) | $0.36 to **$0.16** | $0.28 to **$0.12** | **2.2x** | Put the names or IDs from `companyName` and `companyId` into `companies`. `limit` keeps its name |
+| LinkedIn profiles | `lergassy/linkedin-profile-scraper` | [`deepmine/linkedin-profile-scraper`](https://apify.com/deepmine/linkedin-profile-scraper) | $3.00 to **$0.29** | $3.00 to **$0.29** | **10x** | `profileUrls` keeps its name |
+| LinkedIn jobs at companies you name | `curious_coder/linkedin-jobs-scraper` | [`deepmine/linkedin-company-jobs-scraper`](https://apify.com/deepmine/linkedin-company-jobs-scraper) | $1.00 to **$0.16** | $1.00 to **$0.12** | **6x** | `companyIds` is read as it is. Or put company links in `companies` |
+| LinkedIn job details by link | `curious_coder/linkedin-jobs-scraper` | [`deepmine/linkedin-job-details-scraper`](https://apify.com/deepmine/linkedin-job-details-scraper) | $1.00 to **$0.15** | $1.00 to **$0.115** | **6x** | Paste job links or IDs into `jobUrls` |
+| Company profiles, lowest price | `scrapeverse/linkedin-company-profile-scraper` | [`deepmine/linkedin-company-scraper`](https://apify.com/deepmine/linkedin-company-scraper) | $1.20 to **$0.25** | $1.20 to **$0.20** | **4x** | Put your links in `companies` |
+| Company profiles, funding and open jobs | `scrapeverse/linkedin-company-profile-scraper` | [`deepmine/linkedin-company-pages`](https://apify.com/deepmine/linkedin-company-pages) | $1.20 to **$0.40** | $1.20 to **$0.29** | **3x** | `urls` is read as it is |
+| LinkedIn company employees | `automation-lab/linkedin-company-employees-scraper` | [`deepmine/linkedin-company-employees`](https://apify.com/deepmine/linkedin-company-employees) | $3.50 to **$0.95** | $2.80 to **$0.65** | **3x** | Use our field names: `companies`, `jobTitles` and `locations` |
+| LinkedIn company posts | `automation-lab/linkedin-company-posts-scraper` | [`deepmine/linkedin-company-posts`](https://apify.com/deepmine/linkedin-company-posts) | $0.90 to **$0.35** | $0.50 to **$0.25** | **2x** | Use our field names: `companies` and `maxPostsPerCompany` |
+
+USD per 1,000 results, Apify Store list prices checked December 24, 2026. "Cheaper" is the smallest gap over the Free, Starter, Scale and Business plans, rounded down. Start fees and add-ons of the other Actors are left out. From January 2, 2027, the Apify Store record of `automation-lab/linkedin-company-employees-scraper` shows $8.00 on Free, $8.00 on Starter, $7.20 on Scale and $6.40 on Business per 1,000 employees. Compare a small run with the columns your code reads before you move a schedule.
+
 ## Copy-paste quickstart
 
 <!-- price-sync: actor=deepmine/linkedin-jobs-search -->
-**Price, checked December 22, 2026:** [LinkedIn Jobs Scraper](https://apify.com/deepmine/linkedin-jobs-search) costs $0.055 on Free and $0.049 on Business per 1,000 jobs, with no start fee.
+**Price, checked December 24, 2026:** [LinkedIn Jobs Scraper](https://apify.com/deepmine/linkedin-jobs-search) costs $0.055 on Free and $0.049 on Business per 1,000 jobs, with no start fee.
 
 Each snippet runs it by its permanent Actor ID, `0IXbIKrdAJaQ1rQVM`, which stays the same even if the Actor is renamed. `maxTotalChargeUsd` stops the run at $0.05, well above what this small test costs.
 
@@ -72,7 +95,7 @@ for item in client.dataset(run["defaultDatasetId"]).iterate_items():
     print(item)
 ```
 
-**Node.js or TypeScript** (`npm install apify-client`, save as `quickstart.mjs` or `quickstart.ts`)
+**Node.js or TypeScript** (`npm install apify-client`, save as `quickstart.mjs` or `quickstart.mts`)
 
 ```typescript
 import { ApifyClient } from 'apify-client';
@@ -100,7 +123,70 @@ curl -sS -X POST "https://api.apify.com/v2/acts/0IXbIKrdAJaQ1rQVM/run-sync-get-d
   -d '{"keywords":"data analyst","location":"United States","postedWithin":"past24Hours","maxResults":10}'
 ```
 
-Ready inputs in [examples/presets](examples/presets), each checked against the Actor's input schema on December 15, 2026:
+**n8n** (copy the block, click the canvas, press Ctrl+V)
+
+```json
+{
+  "nodes": [
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/0IXbIKrdAJaQ1rQVM/run-sync-get-dataset-items?maxTotalChargeUsd=0.05",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"keywords\":\"data analyst\",\"location\":\"United States\",\"postedWithin\":\"past24Hours\",\"maxResults\":10}",
+        "options": {
+          "timeout": 310000
+        }
+      },
+      "id": "eb8e0c9f-bd0b-5698-a694-bf3b34b5e84b",
+      "name": "LinkedIn Jobs Scraper",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        0,
+        0
+      ]
+    }
+  ],
+  "connections": {}
+}
+```
+
+Open the node and create a **Bearer Auth** credential with your Apify token. Every result row becomes one n8n item.
+
+**Make** (add the **HTTP** app, module **Make a request**)
+
+| Setting | Value |
+| --- | --- |
+| URL | `https://api.apify.com/v2/acts/0IXbIKrdAJaQ1rQVM/run-sync-get-dataset-items?maxTotalChargeUsd=0.05` |
+| Method | `POST` |
+| Header | Name `Authorization`, value `Bearer YOUR_APIFY_TOKEN` |
+| Body type | `Raw`, content type `JSON (application/json)` |
+| Request content | `{"keywords":"data analyst","location":"United States","postedWithin":"past24Hours","maxResults":10}` |
+| Parse response | `Yes` |
+| Timeout | `300` |
+
+Add an **Iterator** on `Data` to get one bundle per row. The n8n node and the Make module wait up to 5 minutes. For longer runs, start the run with `/runs` and read its dataset when it has finished.
+
+**Claude, Cursor and other MCP clients** (sign in to Apify when asked)
+
+```json
+{
+  "mcpServers": {
+    "apify-linkedin-jobs-search": {
+      "type": "http",
+      "url": "https://mcp.apify.com/?tools=call-actor,deepmine/linkedin-jobs-search"
+    }
+  }
+}
+```
+
+`call-actor` is the tool that accepts a spend cap, so ask your assistant to cap the run at $0.05.
+
+Ready inputs in [examples/presets](examples/presets), each checked against the Actor's input schema on December 24, 2026:
 
 - [`quickstart.json`](examples/presets/quickstart.json): the input above, 10 US data analyst jobs from the last 24 hours.
 - [`remote-engineering-jobs.json`](examples/presets/remote-engineering-jobs.json): 50 remote backend jobs from the last week.

@@ -80,7 +80,7 @@ The converter accepts profile URLs only. Use [Company Posts](https://apify.com/d
 
 ## Compare published prices
 
-USD per 1,000 delivered base results. Prices checked December 21, 2026. Check current prices before switching.
+USD per 1,000 delivered base results. Prices checked December 24, 2026. Check current prices before switching.
 
 | Base result | HarvestAPI Bronze | DeepMine Bronze | HarvestAPI Gold | DeepMine Gold |
 | --- | ---: | ---: | ---: | ---: |
